@@ -582,11 +582,11 @@ B(T,'10.3.1 Xarope de potássio (via oral)','',()=>[W({f:[{k:'c',l:'Concentraç�
 B(T,'10.4 Hipercalemia','definição: K superior a 5,0 mEq/L',()=>[
   W({f:[{k:'k',l:'K sérico',u:'mEq/L',big:1,d:1}],calc(v,ch,S,m){const k=v.k;if(!isFinite(k))return;
     m.push([k>=6?'bad res':k>=5.5?'warn res':'res',k<5?'Não é hipercalemia (K até 5,0 mEq/L)':k<5.5?'Leve: 5,0 a 5,4 mEq/L':k<6?'Moderada: 5,5 a 5,9 mEq/L':'Grave: igual ou superior a 6,0 mEq/L, conforme contexto e protocolo']);}}),
-  LIN({t:'Insulina regular 10 U EV + glicose',f:[{k:'g',l:'Glicose',u:'g',v:25,big:1,d:1,fac:()=>1},{k:'g50',l:'Glicose 50%',u:'mL',big:1,d:0,fac:()=>2},{k:'g10',l:'ou Glicose 10%',u:'mL',d:0,fac:()=>10},{k:'amp',l:'Ampolas G50% 10 mL',u:'amp',d:1,fac:()=>.2}]})],
+  LIN({t:'Insulina Lispro 10 U EV + glicose',f:[{k:'g',l:'Glicose',u:'g',v:25,big:1,d:1,fac:()=>1},{k:'g50',l:'Glicose 50%',u:'mL',big:1,d:0,fac:()=>2},{k:'g10',l:'ou Glicose 10%',u:'mL',d:0,fac:()=>10},{k:'amp',l:'Ampolas G50% 10 mL',u:'amp',d:1,fac:()=>.2}]})],
  ['10.4.1 Avaliação: confirmar resultado e excluir pseudohipercalemia quando apropriado; ECG imediato nos casos relevantes; procurar ondas T apiculadas, prolongamento do PR, alargamento do QRS, bradicardia e arritmias.','!ECG normal não exclui hipercalemia grave.',
   '10.4.2 Estabilização miocárdica: indicação, alterações eletrocardiográficas ou situações de alto risco conforme protocolo. Opção: gluconato de cálcio 10% EV. Dose e velocidade: conforme apresentação e protocolo de emergência, com reavaliação eletrocardiográfica.',
   '*O cálcio estabiliza a membrana miocárdica, mas não reduz o potássio sérico.',
-  '10.4.3 Redistribuição: insulina regular EV, esquema comum de 10 U EV associadas a 25 g de glicose; ajustar conforme glicemia inicial e protocolo; monitorar glicemia por várias horas devido ao risco de hipoglicemia.',
+  '10.4.3 Redistribuição: insulina Lispro EV, esquema comum de 10 U EV associadas a 25 g de glicose; ajustar conforme glicemia inicial e protocolo; monitorar glicemia por várias horas devido ao risco de hipoglicemia.',
   'Salbutamol nebulizado: 10 a 20 mg, conforme protocolo. Tratamento adjuvante, não substitui outras medidas.',
   'Bicarbonato de sódio: considerar em situações selecionadas, especialmente com acidose metabólica importante. Não utilizar rotineiramente como única medida de redução do potássio.',
   '10.4.4 Remoção: diuréticos de alça, se houver diurese e condição volêmica apropriadas; quelantes intestinais, conforme disponibilidade, indicação e início de ação; hemodiálise, em hipercalemia grave ou refratária, especialmente na insuficiência renal.',
