@@ -742,6 +742,14 @@ ul {
   color: #fff;
 }
 
+.simulator .field .field-error {
+  color: #fecaca; /* o vermelho padrão não tem contraste sobre o fundo escuro */
+}
+
+.simulator .field[data-invalid='true'] input {
+  border-color: #fca5a5;
+}
+
 .simulator-results {
   background: #020617;
   border: 1px solid #1e293b;
