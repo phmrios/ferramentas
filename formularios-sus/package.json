@@ -1,0 +1,28 @@
+{
+  "name": "formularios-sus",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run",
+    "build": "node scripts/build.mjs",
+    "amostras": "node scripts/amostras.mjs",
+    "test:e2e": "playwright test",
+    "audit": "node scripts/audit-offline.mjs",
+    "validate": "npm run build && npm run audit && npm test && npm run test:e2e"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@pdf-lib/fontkit": "1.1.1",
+    "pdf-lib": "1.17.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "esbuild": "0.28.2",
+    "pdfjs-dist": "6.5.438",
+    "vitest": "5.1.2"
+  }
+}

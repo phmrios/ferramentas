@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Protocolo de Heparinização EV — UTI IAMSPE",
+    "description": "Calculadora de dose inicial, titulação por TTPa, vigilância de TIH e reversão com Protamina.",
+    "url": "./HNF/index.html"
+  },
+  {
+    "title": "Vancomicina — Monitorização Sérica (POP IAMSPE 2012)",
+    "description": "Calculadora de dose inicial, ajuste por vancocinemia, dose em hemodiálise e horário da coleta.",
+    "url": "./VANCO/index.html"
+  },
+  {
+    "title": "Insulinoterapia e Controle Glicêmico — UTI IAMSPE",
+    "description": "Protocolo de insulina Lispro em BIC, titulação por glicemia, escala de correção SC, transição EV→SC e hipoglicemia.",
+    "url": "./INSULINA/index.html"
+  },
+  {
+    "title": "Manejo de Drogas e Distúrbios Clínicos — Cards IAMSPE",
+    "description": "Guia de bolso em 10 cards: drogas vasoativas, bloqueio neuromuscular, IOT, sedação, FA, anticoagulação, insulina, anticonvulsivantes, aporte basal e correção hidroeletrolítica.",
+    "url": "./manejo-iamspe-cards/index.html"
+  },
+  {
+    "title": "Calculadora de Manejo de Drogas e Distúrbios Clínicos — IAMSPE",
+    "description": "Versão interativa do guia de bolso: cálculo bidirecional de dose, diluição e vazão por peso para drogas vasoativas, sedação, IOT, anticoagulação, insulina e correção hidroeletrolítica, com busca por droga.",
+    "url": "./calculadora-manejo-iamspe/index.html"
+  },
+  {
+    "title": "Receituário Médico — Editor A4 com PDF",
+    "description": "Editor de receituário simples direto na folha A4, com paginação automática, assinatura em imagem e exportação ou impressão em PDF vetorial. Nada é gravado nem enviado.",
+    "url": "./receituário/dist/receituario.html"
+  },
+  {
+    "title": "Calculadora Clínica de Consumo de Álcool",
+    "description": "Cálculo do consumo em gramas e doses, comparação com diretrizes, questionários (AUDIT, CAGE, PAWSS, CIWA-Ar) e texto para prontuário. Ferramenta auxiliar; nada é gravado nem enviado.",
+    "url": "./calculadora%20de%20alcool/calculadora-clinica-alcool.html"
+  },
+  {
+    "title": "Formulários SUS — APAC e Solicitação de Exame",
+    "description": "Preenchimento direto sobre a folha do Laudo de APAC e da Solicitação de Exame e Procedimento do SUS, com validação de CNS e CID e impressão do formulário completo ou só dos dados. Funciona sem internet; nada é gravado nem enviado.",
+    "url": "./formularios-sus/dist/formularios-sus.html"
+  }
+]
