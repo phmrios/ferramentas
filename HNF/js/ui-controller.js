@@ -42,6 +42,16 @@
 
   // ---------- Leitura e validação de formulário ----------
 
+  // Os atributos min/max/step do HTML não impedem a digitação, então os limites são
+  // conferidos aqui, lidos do próprio campo para não existirem em dois lugares.
+  function isWithinInputLimits(inputElement, value) {
+    var min = parseFloat(inputElement.min);
+    var max = parseFloat(inputElement.max);
+    if (Number.isFinite(min) && value < min) return false;
+    if (Number.isFinite(max) && value > max) return false;
+    return inputElement.step !== '1' || Number.isInteger(value);
+  }
+
   function readNumberInput(inputElement, allowZero) {
     var raw = inputElement.value.trim();
     if (raw === '') {
@@ -51,7 +61,7 @@
     if (!Number.isFinite(parsed)) {
       return { value: null, isValid: false };
     }
-    var isValid = allowZero ? parsed >= 0 : parsed > 0;
+    var isValid = (allowZero ? parsed >= 0 : parsed > 0) && isWithinInputLimits(inputElement, parsed);
     return { value: isValid ? parsed : null, isValid: isValid };
   }
 
@@ -75,8 +85,8 @@
   }
 
   function initIcons() {
-    if (typeof window.lucide !== 'undefined') {
-      window.lucide.createIcons();
+    if (typeof window.HnfIcons !== 'undefined') {
+      window.HnfIcons.render();
     }
   }
 
@@ -168,7 +178,7 @@
       elements.weightInput,
       elements.weightError,
       weightReading.isValid,
-      'Informe um peso em quilogramas maior que zero.'
+      'Informe um peso entre 1 e 300 kg.'
     );
 
     if (!weightReading.isValid) {
@@ -342,22 +352,29 @@
     var rateReading = readNumberInput(elements.rateInput, true);
     var ttpaReading = readNumberInput(elements.ttpaInput, false);
 
-    setFieldValidity(elements.weightField, elements.weightInput, elements.weightError, weightReading.isValid, 'Informe um peso válido.');
+    setFieldValidity(elements.weightField, elements.weightInput, elements.weightError, weightReading.isValid, 'Informe um peso entre 1 e 300 kg.');
     setFieldValidity(elements.rateField, elements.rateInput, elements.rateError, rateReading.isValid, 'Informe a vazão atual da BIC.');
-    setFieldValidity(elements.ttpaField, elements.ttpaInput, elements.ttpaError, ttpaReading.isValid, 'Informe o TTPa encontrado, em segundos.');
+    setFieldValidity(elements.ttpaField, elements.ttpaInput, elements.ttpaError, ttpaReading.isValid, 'Informe o TTPa em segundos inteiros, de 1 a 300, sem casas decimais.');
 
     if (!weightReading.isValid || !rateReading.isValid || !ttpaReading.isValid) {
       renderTitrationInvalidState(elements, 'Preencha peso, vazão atual e TTPa para calcular o reajuste.');
       return;
     }
 
-    var adjustment = HeparinCalculator.calculateTitrationAdjustment({
-      weightKg: weightReading.value,
-      currentRateMlPerHour: rateReading.value,
-      ttpaSeconds: ttpaReading.value,
-      titrationRules: ProtocolData.TITRATION_RULES,
-      concentrationUiPerMl: CONCENTRATION_UI_PER_ML,
-    });
+    // Se o cálculo falhar, a conduta do valor anterior nunca pode continuar na tela.
+    var adjustment;
+    try {
+      adjustment = HeparinCalculator.calculateTitrationAdjustment({
+        weightKg: weightReading.value,
+        currentRateMlPerHour: rateReading.value,
+        ttpaSeconds: ttpaReading.value,
+        titrationRules: ProtocolData.TITRATION_RULES,
+        concentrationUiPerMl: CONCENTRATION_UI_PER_ML,
+      });
+    } catch (error) {
+      renderTitrationInvalidState(elements, 'Não foi possível calcular. Consulte a tabela de titulação.');
+      return;
+    }
 
     renderTitrationResult(elements, adjustment);
   }

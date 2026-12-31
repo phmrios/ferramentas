@@ -127,3 +127,10 @@ test('titulação: re-bolus de resgate respeita seu próprio teto de segurança'
   const mild = titrationFor(200, 10, 50);
   assert.equal(mild.rebolusUi, 5000);
 });
+
+test('titulação: todo TTPa inteiro aceito pela tela (1 a 300 s) tem exatamente uma regra', () => {
+  for (let ttpa = 1; ttpa <= 300; ttpa++) {
+    const matches = ProtocolData.TITRATION_RULES.filter((rule) => rule.matchesTtpa(ttpa));
+    assert.equal(matches.length, 1, `TTPa ${ttpa}`);
+  }
+});

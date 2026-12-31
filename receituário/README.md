@@ -61,10 +61,7 @@ src/
 tests/          unit/ integration/ e2e/ visual/ fixtures/
 assets/         fonts/ (Liberation Mono, DejaVu Sans Mono, métricas) e dictionaries/
 scripts/        build/ e validation/
-docs/           ARQUITETURA.md e RELATORIO_VALIDACAO.md
 ```
-
-Arquitetura em `docs/ARQUITETURA.md`; resultados e limitações em `docs/RELATORIO_VALIDACAO.md`.
 
 ## Licenças de terceiros
 

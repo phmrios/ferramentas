@@ -38,6 +38,9 @@ body.busy { cursor: progress; }
   position: relative;
   z-index: 2;
 }
+.return { color: var(--sus); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.return:hover { text-decoration: underline; }
+.return:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .brand { display: flex; align-items: center; gap: 7px; margin-right: 6px; user-select: none; }
 .brand-mark {
   font-weight: 800; letter-spacing: .02em; font-size: 12px;
