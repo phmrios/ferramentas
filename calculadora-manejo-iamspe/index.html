@@ -383,7 +383,7 @@ B(T,'6.4 Heparina sódica terapêutica','25.000 U/5 mL',()=>[W({f:[{k:'ind',l:'I
    {k:'amt',l:'Heparina na solução',u:'U',v:25000,d:0},{k:'vol',l:'Volume final',u:'mL',v:250,d:1},{k:'conc',l:'Concentração',u:'U/mL',out:1},
    {k:'bkg',l:'Ataque por kg',u:'U/kg'},{k:'bol',l:'Ataque',u:'U',big:1,d:0},{k:'bp',l:'Ataque: frasco puro',u:'mL',out:1},{k:'bd',l:'Ataque: solução diluída',u:'mL',out:1,d:1},
    {k:'ikg',l:'Infusão',u:'U/kg/h',big:1},{k:'uh',l:'Infusão',u:'U/h',d:0},{k:'rate',l:'Velocidade',u:'mL/h',d:1,big:1}],
-  calc(v,ch,S,m){const iam=v.ind==='iam',cap=iam?4000:10000;
+  calc(v,ch,S,m){const iam=v.ind==='iam',cap=iam?4000:5000;
    if(ch==='init'||ch==='ind'){v.bkg=iam?60:80;v.ikg=iam?12:18;S.touch('bkg');S.touch('ikg');}
    v.conc=v.amt/v.vol;
    if(S.newer('bkg','bol')==='bol'){v.bkg=v.bol/G.kg;if(v.bol>cap)m.push(['bad',`Ataque acima do teto de ${fmt(cap,0)} U.`]);}
@@ -395,7 +395,7 @@ B(T,'6.4 Heparina sódica terapêutica','25.000 U/5 mL',()=>[W({f:[{k:'ind',l:'I
    if(ok(v.amt,v.vol))m.push(`<b>Preparo:</b> ${fmt(v.amt,0)} U (${fmt(v.amt/5000,1)} mL) + SF ${fmt(v.vol-v.amt/5000,1)} mL → volume final ${fmt(v.vol,1)} mL`);
    if(ok(v.conc))m.push(`<b>Conversão:</b> U/kg/h = (mL/h × ${fmt(v.conc)}) ÷ peso`);needKg(m);}})],
  ['Diluição: 25.000 U (5 mL) + SF 245 mL → volume final 250 mL, 100 U/mL.',
-  '6.4.1 TEV: ataque de 80 U/kg EV, com teto de 10.000 U; infusão inicial 18 U/kg/h; mL/h = (18 × peso) ÷ 100.',
+  '6.4.1 TEV: ataque de 80 U/kg EV, com teto de 5.000 U; infusão inicial 18 U/kg/h; mL/h = (18 × peso) ÷ 100.',
   'Monitorização: TTPA ou anti-Xa conforme protocolo, geralmente com primeira avaliação após 6 h.',
   '~Não impor teto universal de 10 mL/h, pois ele equivale a 1.000 U/h e pode resultar em subdosagem.',
   '*Bolus e limites máximos dependem da indicação; o nomograma de TEV não deve ser aplicado automaticamente a todas as SCA ou FA.',
@@ -404,14 +404,14 @@ B(T,'6.4 Heparina sódica terapêutica','25.000 U/5 mL',()=>[W({f:[{k:'ind',l:'I
 B(T,'6.4.2 Escala de Raschke','ajuste pela relação TTPA',()=>[W({f:[{k:'r',l:'Relação TTPA',big:1},{k:'cur',l:'Velocidade atual',u:'mL/h',d:1},{k:'conc',l:'Concentração',u:'U/mL',v:100},
    {k:'nova',l:'Nova velocidade',u:'mL/h',out:1,big:1,d:1},{k:'ukh',l:'Nova dose',u:'U/kg/h',out:1},{k:'bol',l:'Bolus',u:'U',out:1,d:0},{k:'bml',l:'Bolus (diluída)',u:'mL',out:1,d:1}],
   calc(v,ch,S,m){let d=NaN,b=0,cap=0,tx='';
-   if(isFinite(v.r)){if(v.r<1.2){d=3;b=80;cap=10000;tx='Aumentar 3 U/kg/h + bolus de 80 U/kg';}else if(v.r<1.5){d=2;b=40;cap=5000;tx='Aumentar 2 U/kg/h + bolus de 40 U/kg';}
-     else if(v.r<=2.5){d=0;tx='Manter';}else if(v.r<=3){d=-2;tx='Reduzir 2 U/kg/h';}else{d=-3;tx='Suspender por 1 h e reduzir 3 U/kg/h';}
+   if(isFinite(v.r)){if(v.r<1.2){d=4;b=80;cap=5000;tx='Aumentar 4 U/kg/h + bolus de 80 U/kg';}else if(v.r<1.5){d=2;b=40;cap=5000;tx='Aumentar 2 U/kg/h + bolus de 40 U/kg';}
+     else if(v.r<=2.5){d=0;tx='Manter';}else if(v.r<=3){d=-2;tx='Reduzir 2 U/kg/h';}else{d=-4;tx='Suspender por 1 h e reduzir 4 U/kg/h';}
      m.push([d===0?'res':'res warn',tx]);}
    v.nova=d===0?v.cur:v.cur+d*G.kg/v.conc;v.ukh=v.nova*v.conc/G.kg;v.bol=b?b*G.kg:NaN;if(v.bol>cap){v.bol=cap;m.push(['warn',`Teto de ${fmt(cap,0)} U aplicado ao bolus.`]);}v.bml=v.bol/v.conc;
    if(ok(v.nova)&&v.nova<0)m.push(['bad','A redução leva a velocidade abaixo de zero.']);if(isFinite(v.r)&&d!==0)needKg(m);}})],
- ['Nomograma de Raschke adaptado, igual ao Protocolo de Heparinização EV da UTI IAMSPE. Requer validação local da relação de TTPA.',
-  'Inferior a 1,2: aumentar 3 U/kg/h + bolus de 80 U/kg (máx. 10.000 U) · 1,2 a 1,5: aumentar 2 U/kg/h + bolus de 40 U/kg (máx. 5.000 U) · 1,5 a 2,5: manter · acima de 2,5 até 3,0: reduzir 2 U/kg/h · superior a 3,0: suspender por 1 h e reduzir 3 U/kg/h.',
-  '~Ajustes e faixa "manter" (1,5 a 2,5) alinhados ao protocolo da UTI. Nos limites: 1,2 entra em "1,2 a 1,5"; 1,5 e 2,5 entram em "manter"; 3,0 entra em "reduzir 2".',
+ ['Nomograma original, preservado como referência histórica. Requer validação local da relação de TTPA.',
+  'Inferior a 1,2: aumentar 4 U/kg/h + bolus de 80 U/kg (máx. 5.000 U) · 1,2 a 1,5: aumentar 2 U/kg/h + bolus de 40 U/kg (máx. 5.000 U) · 1,5 a 2,5: manter · acima de 2,5 até 3,0: reduzir 2 U/kg/h · superior a 3,0: suspender por 1 h e reduzir 4 U/kg/h.',
+  '~Faixa "manter" ajustada para 1,5 a 2,5. Nos limites: 1,2 entra em "1,2 a 1,5"; 1,5 e 2,5 entram em "manter"; 3,0 entra em "reduzir 2".',
   '!Os alvos terapêuticos variam conforme reagente laboratorial e calibração institucional. Não utilizar a tabela sem confirmar a faixa de TTPA correspondente à anticoagulação terapêutica.']);
 
 /* ---------- 7. Insulinoterapia ---------- */
