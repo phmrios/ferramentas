@@ -383,11 +383,11 @@ B(T,'6.4 Heparina sódica terapêutica','25.000 U/5 mL',()=>[W({f:[{k:'ind',l:'I
    {k:'amt',l:'Heparina na solução',u:'U',v:25000,d:0},{k:'vol',l:'Volume final',u:'mL',v:250,d:1},{k:'conc',l:'Concentração',u:'U/mL',out:1},
    {k:'bkg',l:'Ataque por kg',u:'U/kg'},{k:'bol',l:'Ataque',u:'U',big:1,d:0},{k:'bp',l:'Ataque: frasco puro',u:'mL',out:1},{k:'bd',l:'Ataque: solução diluída',u:'mL',out:1,d:1},
    {k:'ikg',l:'Infusão',u:'U/kg/h',big:1},{k:'uh',l:'Infusão',u:'U/h',d:0},{k:'rate',l:'Velocidade',u:'mL/h',d:1,big:1}],
-  calc(v,ch,S,m){const iam=v.ind==='iam',cap=iam?4000:5000;
+  calc(v,ch,S,m){const iam=v.ind==='iam',cap=iam?4000:10000;
    if(ch==='init'||ch==='ind'){v.bkg=iam?60:80;v.ikg=iam?12:18;S.touch('bkg');S.touch('ikg');}
    v.conc=v.amt/v.vol;
    if(S.newer('bkg','bol')==='bol'){v.bkg=v.bol/G.kg;if(v.bol>cap)m.push(['bad',`Ataque acima do teto de ${fmt(cap,0)} U.`]);}
-   else{v.bol=v.bkg*G.kg;if(v.bol>cap){v.bol=cap;m.push(['warn',`Teto de ${fmt(cap,0)} U aplicado ao ataque${iam?'':' (teto do documento)'}.`]);}}
+   else{v.bol=v.bkg*G.kg;if(v.bol>cap){v.bol=cap;m.push(['warn',`Teto de ${fmt(cap,0)} U aplicado ao ataque.`]);}}
    v.bp=v.bol/5000;v.bd=v.bol/v.conc;
    const src=S.newer('ikg','uh','rate');let uh=src==='ikg'?v.ikg*G.kg:src==='uh'?v.uh:v.rate*v.conc;
    if(iam&&uh>1000){uh=1000;m.push(['warn','IAM: máximo inicial de 1.000 U/h aplicado.']);v.uh=uh;v.rate=uh/v.conc;if(src!=='ikg')v.ikg=uh/G.kg;}
@@ -395,7 +395,7 @@ B(T,'6.4 Heparina sódica terapêutica','25.000 U/5 mL',()=>[W({f:[{k:'ind',l:'I
    if(ok(v.amt,v.vol))m.push(`<b>Preparo:</b> ${fmt(v.amt,0)} U (${fmt(v.amt/5000,1)} mL) + SF ${fmt(v.vol-v.amt/5000,1)} mL → volume final ${fmt(v.vol,1)} mL`);
    if(ok(v.conc))m.push(`<b>Conversão:</b> U/kg/h = (mL/h × ${fmt(v.conc)}) ÷ peso`);needKg(m);}})],
  ['Diluição: 25.000 U (5 mL) + SF 245 mL → volume final 250 mL, 100 U/mL.',
-  '6.4.1 TEV: ataque do nomograma original 80 U/kg EV, com teto de 5.000 U no documento; infusão inicial 18 U/kg/h; mL/h = (18 × peso) ÷ 100.',
+  '6.4.1 TEV: ataque de 80 U/kg EV, com teto de 10.000 U; infusão inicial 18 U/kg/h; mL/h = (18 × peso) ÷ 100.',
   'Monitorização: TTPA ou anti-Xa conforme protocolo, geralmente com primeira avaliação após 6 h.',
   '~Não impor teto universal de 10 mL/h, pois ele equivale a 1.000 U/h e pode resultar em subdosagem.',
   '*Bolus e limites máximos dependem da indicação; o nomograma de TEV não deve ser aplicado automaticamente a todas as SCA ou FA.',
@@ -403,25 +403,26 @@ B(T,'6.4 Heparina sódica terapêutica','25.000 U/5 mL',()=>[W({f:[{k:'ind',l:'I
   '*A estratégia antitrombótica depende de angioplastia, fibrinólise e demais tratamentos associados.'],{wide:1});
 B(T,'6.4.2 Escala de Raschke','ajuste pela relação TTPA',()=>[W({f:[{k:'r',l:'Relação TTPA',big:1},{k:'cur',l:'Velocidade atual',u:'mL/h',d:1},{k:'conc',l:'Concentração',u:'U/mL',v:100},
    {k:'nova',l:'Nova velocidade',u:'mL/h',out:1,big:1,d:1},{k:'ukh',l:'Nova dose',u:'U/kg/h',out:1},{k:'bol',l:'Bolus',u:'U',out:1,d:0},{k:'bml',l:'Bolus (diluída)',u:'mL',out:1,d:1}],
-  calc(v,ch,S,m){let d=NaN,b=0,tx='';
-   if(isFinite(v.r)){if(v.r<1.2){d=4;b=80;tx='Aumentar 4 U/kg/h + bolus de 80 U/kg';}else if(v.r<1.5){d=2;b=40;tx='Aumentar 2 U/kg/h + bolus de 40 U/kg';}
-     else if(v.r<=2.5){d=0;tx='Manter';}else if(v.r<=3){d=-2;tx='Reduzir 2 U/kg/h';}else{d=-4;tx='Suspender por 1 h e reduzir 4 U/kg/h';}
+  calc(v,ch,S,m){let d=NaN,b=0,cap=0,tx='';
+   if(isFinite(v.r)){if(v.r<1.2){d=3;b=80;cap=10000;tx='Aumentar 3 U/kg/h + bolus de 80 U/kg';}else if(v.r<1.5){d=2;b=40;cap=5000;tx='Aumentar 2 U/kg/h + bolus de 40 U/kg';}
+     else if(v.r<=2.5){d=0;tx='Manter';}else if(v.r<=3){d=-2;tx='Reduzir 2 U/kg/h';}else{d=-3;tx='Suspender por 1 h e reduzir 3 U/kg/h';}
      m.push([d===0?'res':'res warn',tx]);}
-   v.nova=d===0?v.cur:v.cur+d*G.kg/v.conc;v.ukh=v.nova*v.conc/G.kg;v.bol=b?b*G.kg:NaN;v.bml=v.bol/v.conc;
+   v.nova=d===0?v.cur:v.cur+d*G.kg/v.conc;v.ukh=v.nova*v.conc/G.kg;v.bol=b?b*G.kg:NaN;if(v.bol>cap){v.bol=cap;m.push(['warn',`Teto de ${fmt(cap,0)} U aplicado ao bolus.`]);}v.bml=v.bol/v.conc;
    if(ok(v.nova)&&v.nova<0)m.push(['bad','A redução leva a velocidade abaixo de zero.']);if(isFinite(v.r)&&d!==0)needKg(m);}})],
- ['Nomograma original, preservado como referência histórica. Requer validação local da relação de TTPA.',
-  'Inferior a 1,2: aumentar 4 U/kg/h + bolus de 80 U/kg · 1,2 a 1,5: aumentar 2 U/kg/h + bolus de 40 U/kg · 1,5 a 2,5: manter · acima de 2,5 até 3,0: reduzir 2 U/kg/h · superior a 3,0: suspender por 1 h e reduzir 4 U/kg/h.',
-  '~Faixa "manter" ajustada para 1,5 a 2,5 a seu pedido (o conteúdo traz 1,5 a 2,3). Nos limites: 1,2 entra em "1,2 a 1,5"; 1,5 e 2,5 entram em "manter"; 3,0 entra em "reduzir 2".',
+ ['Nomograma de Raschke adaptado, igual ao Protocolo de Heparinização EV da UTI IAMSPE. Requer validação local da relação de TTPA.',
+  'Inferior a 1,2: aumentar 3 U/kg/h + bolus de 80 U/kg (máx. 10.000 U) · 1,2 a 1,5: aumentar 2 U/kg/h + bolus de 40 U/kg (máx. 5.000 U) · 1,5 a 2,5: manter · acima de 2,5 até 3,0: reduzir 2 U/kg/h · superior a 3,0: suspender por 1 h e reduzir 3 U/kg/h.',
+  '~Ajustes e faixa "manter" (1,5 a 2,5) alinhados ao protocolo da UTI. Nos limites: 1,2 entra em "1,2 a 1,5"; 1,5 e 2,5 entram em "manter"; 3,0 entra em "reduzir 2".',
   '!Os alvos terapêuticos variam conforme reagente laboratorial e calibração institucional. Não utilizar a tabela sem confirmar a faixa de TTPA correspondente à anticoagulação terapêutica.']);
 
 /* ---------- 7. Insulinoterapia ---------- */
 T=TAB(7,'Insulinoterapia no paciente crítico','#C77D1A');
-B(T,'7.1 Preparo e velocidade','insulina regular · EV em BIC',()=>[W({f:[{k:'amt',l:'Insulina regular',u:'U',v:100},{k:'vol',l:'Volume final',u:'mL',v:100,d:1},{k:'conc',l:'Concentração',u:'U/mL',out:1},
+B(T,'7.1 Preparo e velocidade','insulina Lispro · EV em BIC',()=>[W({f:[{k:'amt',l:'Insulina Lispro',u:'U',v:50},{k:'vol',l:'Volume final',u:'mL',v:100,d:1},{k:'conc',l:'Concentração',u:'U/mL',out:1},
    {k:'uh',l:'Dose',u:'U/h',big:1},{k:'rate',l:'Velocidade',u:'mL/h',d:1,big:1}],
   calc(v,ch,S,m){v.conc=v.amt/v.vol;if(S.newer('uh','rate')==='rate')v.uh=v.rate*v.conc;else v.rate=v.uh/v.conc;
-   if(ok(v.amt,v.vol))m.push(`<b>Preparo:</b> ${fmt(v.amt)} U (${fmt(v.amt/100,2)} mL de insulina 100 U/mL) + SF 0,9% ${fmt(v.vol-v.amt/100,1)} mL → volume final ${fmt(v.vol,1)} mL`);
+   if(v.amt===50&&v.vol===100)m.push('<b>Preparo:</b> 50 U (0,5 mL de insulina 100 U/mL) + SF 0,9% 100 mL → 0,5 U/mL (solução padrão da UTI)');
+   else if(ok(v.amt,v.vol))m.push(`<b>Preparo:</b> ${fmt(v.amt)} U (${fmt(v.amt/100,2)} mL de insulina 100 U/mL) + SF 0,9% ${fmt(v.vol-v.amt/100,1)} mL → volume final ${fmt(v.vol,1)} mL`);
    if(ok(v.conc))m.push(`<b>Conversão:</b> 1 mL/h = ${fmt(v.conc)} U/h`);}})],
- ['Diluição: 100 U + SF 0,9% 99 mL → volume final 100 mL, 1 U/mL. Conversão: 1 mL/h = 1 U/h.','+Frasco de insulina regular considerado 100 U/mL.']);
+ ['Diluição: 50 U de Lispro + SF 0,9% 100 mL → 0,5 U/mL, solução padrão da UTI. Conversão: 2 mL/h = 1 U/h.','+Frasco de insulina Lispro considerado 100 U/mL.']);
 B(T,'7.2 a 7.4 Conduta pela glicemia','',()=>[W({f:[{k:'g',l:'Glicemia',u:'mg/dL',big:1,d:0}],calc(v,ch,S,m){const g=v.g;if(!isFinite(g))return;
    if(g<54)m.push(['bad res','Inferior a 54 mg/dL: hipoglicemia clinicamente significativa, com necessidade de intervenção imediata. Interromper temporariamente a infusão e tratar conforme protocolo.']);
    else if(g<70)m.push(['bad res','Inferior a 70 mg/dL: interromper temporariamente a infusão e tratar a hipoglicemia conforme protocolo.']);
@@ -429,7 +430,7 @@ B(T,'7.2 a 7.4 Conduta pela glicemia','',()=>[W({f:[{k:'g',l:'Glicemia',u:'mg/dL
    else if(g<=180)m.push(['res','140 a 180 mg/dL (meta habitual): ajustar ou manter conforme velocidade de queda e protocolo.']);
    else m.push(['warn res','Superior a 180 mg/dL: ajustar conforme valor atual, valor anterior e tendência.']);}})],
  ['Indicação usual: hiperglicemia persistente igual ou superior a 180 mg/dL em paciente crítico. Meta habitual: 140 a 180 mg/dL, individualizada conforme situação.',
-  '~O esquema de 2 mL/h acima de 180 mg/dL e 4 mL/h acima de 220 mg/dL não deve ser utilizado isoladamente como algoritmo universal. A velocidade inicial depende de glicemia, sensibilidade à insulina, uso prévio e evolução clínica.',
+  '~O esquema fixo de 2 U/h acima de 180 mg/dL e 4 U/h acima de 220 mg/dL não deve ser utilizado isoladamente como algoritmo universal. A velocidade inicial depende de glicemia, sensibilidade à insulina, uso prévio e evolução clínica.',
   'Monitorização: glicemia geralmente a cada 1 h durante início e ajustes; após estabilidade, considerar ampliação do intervalo conforme protocolo. Eletrólitos: monitorar potássio, sobretudo em pacientes com risco de hipocalemia.',
   'Reinício: após correção da hipoglicemia, reavaliar necessidade e reiniciar em velocidade ajustada conforme protocolo.',
   '~Correção principal: substituição do algoritmo fixo por titulação orientada por tendência glicêmica, com critérios de segurança para suspensão e reinício.'],{open:1});
