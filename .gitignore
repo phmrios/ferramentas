@@ -1,7 +1,39 @@
+# O repositório é público: só entra o que o site precisa para funcionar.
+# Os demais arquivos existem apenas no computador local.
+
 node_modules/
 .DS_Store
 *.log
+test-results*/
+playwright-report/
 
-# Calculadora de álcool: publica só o HTML gerado
+# Documentação interna
+*.md
+/ADR/
+/VANCO/*.pdf
+
+# Desenvolvimento
+/HNF/package.json
+/HNF/tests/
+
+# Calculadora de álcool: só o HTML gerado
 /calculadora de alcool/*
 !/calculadora de alcool/calculadora-clinica-alcool.html
+
+# Receituário: só o HTML gerado e as licenças das fontes embutidas nele
+/receituário/*
+!/receituário/dist/
+!/receituário/assets/
+/receituário/assets/*
+!/receituário/assets/fonts/
+/receituário/assets/fonts/*
+!/receituário/assets/fonts/LICENSE-*.txt
+
+# Formulários SUS: idem
+/formularios-sus/*
+!/formularios-sus/dist/
+!/formularios-sus/assets/
+/formularios-sus/assets/*
+!/formularios-sus/assets/fonts/
+/formularios-sus/assets/fonts/*
+!/formularios-sus/assets/fonts/LICENSE_LIBERATION
